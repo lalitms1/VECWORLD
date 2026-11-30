@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import SiteExperience from '../../components/SiteExperience';
@@ -14,7 +15,7 @@ const sections = {
   about: {
     view: 'about' as const,
     title: 'About',
-    description: 'Meet VEC Studios, an India-based cinematic learning studio developing story-led educational videos and experiences shaped by curiosity and discovery.',
+    description: 'Meet VEC (Visualise Every Concept), an India-based educational entertainment studio developing story-led educational videos and experiences shaped by curiosity and discovery.',
   },
   'how-we-learn': {
     view: 'approach' as const,
@@ -39,17 +40,17 @@ const sections = {
   studio: {
     view: 'studio' as const,
     title: 'Studio',
-    description: 'Explore selected glimpses of original visual storytelling, learning experiences and verified updates from VEC Studios.',
+    description: 'Explore selected glimpses of original visual storytelling, learning experiences and verified updates from VEC.',
   },
   enquiry: {
     view: 'enquiry' as const,
     title: 'Enquiry',
-    description: 'Start a conversation with VEC Studios about story-led learning experiences, educational content and collaboration.',
+    description: 'Start a conversation with VEC about story-led learning experiences, educational content and collaboration.',
   },
   contact: {
     view: 'contact' as const,
     title: 'Contact',
-    description: 'Contact VEC Studios to ask a question, discuss an opportunity or begin a conversation about cinematic learning experiences.',
+    description: 'Contact VEC to ask a question, discuss an opportunity or begin a conversation about cinematic learning experiences.',
   },
 };
 
@@ -71,18 +72,18 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
     alternates: canonical ? { canonical } : undefined,
     openGraph: {
       type: 'website',
-      siteName: 'VEC Studios',
-      title: `${item.title} | VEC Studios`,
+      siteName: 'VEC',
+      title: `${item.title} | VEC`,
       description: item.description,
-      images: [{ url: socialImage, width: 1200, height: 630, alt: 'VEC Studios — Visualise Every Concept' }],
+      images: [{ url: socialImage, width: 1200, height: 630, alt: 'VEC — Visualise Every Concept' }],
       ...(isIndexableProduction ? { url: `${configuredSiteUrl}/${section}` } : {}),
       locale: 'en_IN',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${item.title} | VEC Studios`,
+      title: `${item.title} | VEC`,
       description: item.description,
-      images: [{ url: socialImage, alt: 'VEC Studios — Visualise Every Concept' }],
+      images: [{ url: socialImage, alt: 'VEC — Visualise Every Concept' }],
     },
     robots: isIndexableProduction
       ? { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } }

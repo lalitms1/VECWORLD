@@ -221,7 +221,7 @@ export default function RootLayout({
           description:
             'A cinematic learning studio creating story-led educational videos and experiences that help learners discover knowledge through curiosity, exploration and application.',
           email: site.contact.email,
-          telephone: '+91-7846867395',
+          telephone: site.contact.phoneDisplay,
           sameAs: [
             site.social.instagram,
             site.social.facebook,
@@ -236,7 +236,7 @@ export default function RootLayout({
               '@type': 'ContactPoint',
               contactType: 'business enquiries',
               email: site.contact.email,
-              telephone: '+91-7846867395',
+              telephone: site.contact.phoneDisplay,
               availableLanguage: ['English'],
             },
           ],

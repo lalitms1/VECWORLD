@@ -15,7 +15,7 @@ const sections = {
   about: {
     view: 'about' as const,
     title: 'About',
-    description: 'Meet VEC (Visualise Every Concept), an India-based educational entertainment studio developing story-led educational videos and experiences shaped by curiosity and discovery.',
+    description: 'Meet VEC (Visualise Every Concept), the creative vision behind VEC Studios and VEC Universe, creating cinematic educational stories, animated videos and discovery-led learning experiences.',
   },
   'how-we-learn': {
     view: 'approach' as const,
@@ -40,17 +40,17 @@ const sections = {
   studio: {
     view: 'studio' as const,
     title: 'Studio',
-    description: 'Explore selected glimpses of original visual storytelling, learning experiences and verified updates from VEC.',
+    description: 'Explore VEC Studios, the creative production studio behind VEC (Visualise Every Concept), developing original visual storytelling, cinematic educational experiences and animated content.',
   },
   enquiry: {
     view: 'enquiry' as const,
     title: 'Enquiry',
-    description: 'Start a conversation with VEC about story-led learning experiences, educational content and collaboration.',
+    description: 'Start a conversation with VEC Studios, the creative studio behind Visualise Every Concept, about story-led learning experiences, educational content and creative collaboration.',
   },
   contact: {
     view: 'contact' as const,
     title: 'Contact',
-    description: 'Contact VEC to ask a question, discuss an opportunity or begin a conversation about cinematic learning experiences.',
+    description: 'Contact VEC Studios, part of VEC (Visualise Every Concept), to discuss opportunities, cinematic learning experiences and collaboration.',
   },
 };
 
@@ -66,6 +66,7 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
   if (!item) return { title: 'Page not found', robots: { index: false, follow: false } };
 
   const canonical = isIndexableProduction ? `/${section}` : undefined;
+
   return {
     title: item.title,
     description: item.description,
@@ -73,27 +74,52 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
     openGraph: {
       type: 'website',
       siteName: 'VEC',
-      title: `${item.title} | VEC`,
+      title: `${item.title} | VEC Studios`,
       description: item.description,
-      images: [{ url: socialImage, width: 1200, height: 630, alt: 'VEC — Visualise Every Concept' }],
+      images: [
+        {
+          url: socialImage,
+          width: 1200,
+          height: 630,
+          alt: 'VEC — Visualise Every Concept',
+        },
+      ],
       ...(isIndexableProduction ? { url: `${configuredSiteUrl}/${section}` } : {}),
       locale: 'en_IN',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${item.title} | VEC`,
+      title: `${item.title} | VEC Studios`,
       description: item.description,
-      images: [{ url: socialImage, alt: 'VEC — Visualise Every Concept' }],
+      images: [
+        {
+          url: socialImage,
+          alt: 'VEC — Visualise Every Concept',
+        },
+      ],
     },
     robots: isIndexableProduction
-      ? { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } }
-      : { index: false, follow: false },
+      ? {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-image-preview': 'large',
+          },
+        }
+      : {
+          index: false,
+          follow: false,
+        },
   };
 }
 
 export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   const item = sections[section as keyof typeof sections];
+
   if (!item) notFound();
+
   return <SiteExperience initialView={item.view} />;
 }

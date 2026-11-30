@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -16,6 +17,7 @@ const viewPaths: Record<View, string> = {
   home: '/', about: '/about', approach: '/how-we-learn', explore: '/explore', play: '/play', journal: '/journal',
   audiences: '/for-you', studio: '/studio', enquiry: '/enquiry', contact: '/contact',
 };
+
 const pathViews: Record<string, View> = {
   '/': 'home', '/about': 'about', '/how-we-learn': 'approach', '/explore': 'explore', '/play': 'play', '/journal': 'journal',
   '/for-you': 'audiences', '/studio': 'studio', '/enquiry': 'enquiry', '/contact': 'contact',
@@ -96,7 +98,7 @@ function SocialBrandIcon({ kind }: { kind: string }) {
   if (kind === 'linkedin') return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#0A66C2" stroke="none"/><path d="M6.2 9.1h2.7v8.7H6.2Zm1.35-4.3a1.57 1.57 0 1 1 0 3.14 1.57 1.57 0 0 1 0-3.14ZM10.5 9.1h2.6v1.2h.04a2.85 2.85 0 0 1 2.56-1.4c2.74 0 3.25 1.8 3.25 4.13v4.77h-2.72v-4.23c0-1.01-.02-2.31-1.41-2.31-1.42 0-1.64 1.1-1.64 2.24v4.3H10.5Z" fill="#fff" stroke="none"/></svg>;
   if (kind === 'youtube') return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.3" width="21" height="15.4" rx="4.2" fill="#FF0033" stroke="none"/><path d="m10 8.3 6.1 3.7-6.1 3.7Z" fill="#fff" stroke="none"/></svg>;
   if (kind === 'whatsapp') return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.1L4 20l1.2-3.8a8.2 8.2 0 1 1 15-4.5Z" fill="#25D366" stroke="none"/><path d="M9 8.2c.2-.5.5-.5.8-.5h.4c.2 0 .4 0 .5.4l.7 1.7c.1.3.1.4-.1.6l-.5.6c-.2.2-.2.3 0 .6.4.7 1 1.3 1.7 1.7.3.2.4.2.6 0l.7-.8c.2-.2.3-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.8 1.5-.5.4-1.1.5-1.8.3-2.7-.7-5.1-3-5.8-5.5-.2-.8.1-1.4.4-1.8Z" fill="#fff" stroke="none"/></svg>;
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>;
+  return <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>;
 }
 
 function SocialLinks({ className = '' }: { className?: string }) {
@@ -108,6 +110,7 @@ function SocialLinks({ className = '' }: { className?: string }) {
     { key: 'youtube', label: 'YouTube', href: social.youtube },
     { key: 'email', label: 'Email VEC', href: social.email },
   ];
+
   return <div className={className} aria-label="VEC social and contact links">
     {items.map((item) => item.href ? <a key={item.key} href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-label={item.label} title={item.label}>
       <SocialBrandIcon kind={item.key} />
@@ -170,12 +173,15 @@ export default function SiteExperience({ initialView = 'home' }: { initialView?:
   const activeSubjectWorlds = cmsContent?.learningAreas?.length
     ? cmsContent.learningAreas.map((item) => [item.symbol || '✦', item.title, item.teaser || 'A world to discover'])
     : subjectWorlds;
+
   const activeGateways = cmsContent?.pathways?.length
     ? cmsContent.pathways.map((item) => [item.key, item.symbol || '✦', item.title, item.microcopy || item.description || 'Explore with VEC'])
     : gateways;
+
   const activeGlimpses = cmsContent?.glimpses?.length
     ? cmsContent.glimpses.map((item) => [item.imageUrl, item.label, item.caption, item.altText || item.label] as [string, string, string, string])
     : glimpses;
+
   const productShowcase: PhysicalKitPublic[] = [
     { id: 'independence-mission-box', slug: 'independence-mission-box', title: 'The Independence Mission Box', category: 'ACTIVITY KIT · EVERYDAY LIFE SKILLS', summary: 'A hands-on practice space for dressing, fastening, folding, matching, packing and building everyday independence through repeatable routines.', description: 'Designed around practical actions children can practise with their hands: zips, buttons, buckles, laces, clothing, socks, school-bag preparation and simple daily sequencing.', stage: 'development', imageUrl: '/assets/products/independence-mission-box-hero.webp', galleryImages: ['/assets/products/independence-mission-box-inside.webp','/assets/products/independence-mission-box-activities.webp','/assets/products/independence-mission-box-routine.webp'], enquiryLabel: 'Ask about this activity kit' },
     { id: 'body-language', slug: 'my-bodys-secret-language', title: 'My Body’s Secret Language', category: 'INTERACTIVE KIT · BODY AWARENESS', summary: 'An interactive way for children to notice everyday body signals and think about helpful responses such as rest, water, movement or asking an adult.', description: 'Explores body awareness through visual choices and simple activities about thirst, hunger, temperature, energy, rest, movement and toilet needs. It is an educational activity, not a diagnostic or medical tool.', stage: 'development', imageUrl: '/assets/products/bodys-secret-language-board.webp', galleryImages: ['/assets/products/bodys-secret-language-activities.webp'], enquiryLabel: 'Ask about this interactive kit' },
@@ -183,10 +189,12 @@ export default function SiteExperience({ initialView = 'home' }: { initialView?:
     { id: 'anvaya-discovery-book', slug: 'anvaya-activity-discovery-book', title: 'Anvaya — My Activity & Discovery Book', category: 'ACTIVITY BOOK · OBSERVE & EXPLORE', summary: 'A richly structured activity book inviting children to notice patterns, explore their surroundings, ask questions and record discoveries.', description: 'An A4-format activity and discovery book concept designed around observation, nature, everyday surroundings, visual prompts and hands-on exploration.', stage: 'development', imageUrl: '/assets/products/anvaya-discovery-book.webp', enquiryLabel: 'Ask about Anvaya' },
     { id: 'two-sided-world', slug: 'the-two-sided-world', title: 'The Two-Sided World', category: 'INTERACTIVE GAME · PERSPECTIVE & EMPATHY', summary: 'A hands-on perspective-taking experience that helps learners explore how the same situation can look different from another person’s position.', description: 'A two-view scene board, object pieces and situation cards invite children to compare viewpoints, explain what each person can see and practise listening before judging.', stage: 'development', imageUrl: '/assets/products/two-sided-world-kit.webp', enquiryLabel: 'Ask about this interactive game' },
   ];
+
   const activePhysicalKits: PhysicalKitPublic[] = productShowcase.map((base) => {
     const cms = cmsContent?.physicalKits?.find((item) => item.id === base.id || item.slug === base.slug);
     return cms ? { ...base, ...cms, imageUrl: base.imageUrl, galleryImages: base.galleryImages } : base;
   }).concat((cmsContent?.physicalKits || []).filter((item) => !productShowcase.some((base) => base.id === item.id || base.slug === item.slug)));
+
   const settings = cmsContent?.settings ?? {};
 
   function go(next: View) {
@@ -218,12 +226,32 @@ export default function SiteExperience({ initialView = 'home' }: { initialView?:
       <div className="home-grain" aria-hidden="true" />
       <div className="home-spark" aria-hidden="true"><span /></div>
       <div className="home-copy">
-        <small className="kicker">{settings.homeEyebrow || 'VEC STUDIOS · VISUALISE EVERY CONCEPT'}</small>
-        <h1>{settings.homeLine1 || 'Let curiosity'}<br /><em>{settings.homeEmphasis || 'lead.'}</em></h1>
-        <p>{settings.homeDescription || 'A cinematic learning studio creating stories, experiences and worlds where understanding is something you discover.'}</p>
+        <small className="kicker">
+          {settings.homeEyebrow || 'VEC · VISUALISE EVERY CONCEPT'}
+        </small>
+
+        <h1>
+          {settings.homeLine1 || 'Let curiosity'}
+          <br />
+          <em>{settings.homeEmphasis || 'lead.'}</em>
+        </h1>
+
+        <p>
+          {settings.homeDescription ||
+            'VEC (Visualise Every Concept) is an educational entertainment studio creating cinematic educational videos, animated stories and interactive learning experiences that make knowledge something you discover.'}
+        </p>
+
         <div className="home-actions">
-          <button onClick={() => go('explore')} data-cursor="Explore">Explore VEC <span>↗</span></button>
-          <button onClick={() => go('approach')} className="ghost" data-cursor="How VEC works">How it works</button>
+          <button onClick={() => go('explore')} data-cursor="Explore">
+            Explore VEC <span>↗</span>
+          </button>
+          <button
+            onClick={() => go('approach')}
+            className="ghost"
+            data-cursor="How VEC works"
+          >
+            How it works
+          </button>
         </div>
       </div>
       <div className="home-footer-note"><span>Experience · Curiosity · Discovery</span><b>Scroll</b></div>

@@ -6,7 +6,7 @@ import { site } from '../config/site';
 import AnalyticsConsent from '../components/AnalyticsConsent';
 
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, '');
-const previewHostPattern = /(\.netlify\.app|localhost|127\.0\.0\.1)/i;
+const previewHostPattern = /(\.netlify\.app|localhost|127\.0.0.1)/i;
 
 const isHttpsSiteUrl = (() => {
   if (!configuredSiteUrl) return false;
@@ -35,7 +35,7 @@ const defaultTitle =
   'VEC | Visualise Every Concept – Cinematic Educational Stories';
 
 const defaultDescription =
-  'VEC (Visualise Every Concept) is an educational entertainment studio creating cinematic educational videos, animated stories and interactive learning experiences.';
+  'VEC (Visualise Every Concept) is an educational entertainment brand behind VEC Studios and VEC Universe, creating cinematic educational videos, animated stories and interactive learning experiences.';
 
 const baseMetadata: Metadata = {
   metadataBase,
@@ -56,6 +56,8 @@ const baseMetadata: Metadata = {
     'VEC',
     'Visualise Every Concept',
     'VEC Studios',
+    'VEC Universe',
+    'VEC Journal',
     'cinematic learning studio',
     'educational entertainment',
     'educational storytelling',
@@ -214,12 +216,16 @@ export default function RootLayout({
           '@id': organizationId,
           name: 'VEC Studios',
           legalName: 'Visualise Every Concept Private Limited',
-          alternateName: 'Visualise Every Concept',
+          alternateName: [
+            'VEC',
+            'Visualise Every Concept',
+            'VEC Universe',
+          ],
           url: configuredSiteUrl,
           logo: `${configuredSiteUrl}/assets/vec-logo-canonical-transparent.png`,
           image: `${configuredSiteUrl}${socialImage}`,
           description:
-            'A cinematic learning studio creating story-led educational videos and experiences that help learners discover knowledge through curiosity, exploration and application.',
+            'VEC Studios is the creative studio behind VEC (Visualise Every Concept) and VEC Universe, producing cinematic educational videos, animated stories and discovery-led learning experiences.',
           email: site.contact.email,
           telephone: site.contact.phoneDisplay,
           sameAs: [
